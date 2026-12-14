@@ -320,6 +320,15 @@ const supportedKeys = new Set([
 ])
 
 class Keyboard {
+  private touchHeld = new Set<string>()
+
+  setTouch(code: string, active: boolean) {
+    if (!active) this.touchHeld.delete(code)
+    else if (!this.touchHeld.has(code)) {
+      this.touchHeld.add(code)
+      this.queuePress(code)
+    }
+  }
   private held = new Set<string>()
   private pressed = new Set<string>()
 
@@ -339,7 +348,7 @@ class Keyboard {
     window.addEventListener('blur', () => this.reset())
   }
 
-  down(...codes: string[]) { return codes.some(code => this.held.has(code)) }
+  down(...codes: string[]) { return codes.some(code => this.held.has(code) || this.touchHeld.has(code)) }
   queuePress(code: string) { this.pressed.add(code) }
   take(code: string) { return this.pressed.delete(code) }
   listenForContinue(isActive: () => boolean, advance: () => void, acceptsCode = (code: string) => code !== 'Escape') {
@@ -354,7 +363,7 @@ class Keyboard {
     return () => window.removeEventListener('keydown', onKeyDown)
   }
   endFrame() { this.pressed.clear() }
-  reset() { this.held.clear(); this.endFrame() }
+  reset() { this.held.clear(); this.touchHeld.clear(); this.endFrame() }
 }
 
 export const sound = new Soundtrack(session.settings)

@@ -71,10 +71,30 @@ languageSwitch.addEventListener('click', event => {
     languageSwitch.blur()
   }
 })
+const touchLayout = matchMedia('(pointer: coarse), (any-pointer: coarse) and (max-width: 1024px)')
+const actions = document.querySelector<HTMLElement>('.cabinet-actions')!
+function arrangeActions() {
+  document.documentElement.classList.toggle('mobile', touchLayout.matches)
+  if (touchLayout.matches) {
+    actions.prepend(languageSwitch)
+    element('title').prepend(actions)
+    fullscreen.hidden = !document.fullscreenEnabled
+  } else {
+    document.querySelector('.cabinet-header')!.append(actions)
+    fullscreen.hidden = false
+    if (document.fullscreenElement) element('title').prepend(languageSwitch)
+    else soundButton.before(languageSwitch)
+  }
+}
+arrangeActions()
+touchLayout.addEventListener('change', arrangeActions)
 document.addEventListener('fullscreenchange', () => {
   fullscreen.textContent = document.fullscreenElement ? tr('退出全屏', 'Exit Fullscreen') : tr('全屏', 'Fullscreen')
-  if (document.fullscreenElement) element('title').prepend(languageSwitch)
-  else soundButton.before(languageSwitch)
+  arrangeActions()
+  if (touchLayout.matches && document.fullscreenElement) {
+    const orientation = screen.orientation as ScreenOrientation & { lock?: (mode: string) => Promise<void> }
+    void orientation?.lock?.('landscape').catch(() => undefined)
+  }
 })
 music.addEventListener('input', () => { session.updateSettings({ music: music.valueAsNumber }); sound.refresh() })
 effects.addEventListener('input', () => { session.updateSettings({ effects: effects.valueAsNumber }); sound.refresh() })
@@ -177,6 +197,10 @@ export const ui = {
     if (percent.textContent !== text) percent.textContent = text
   },
   hint(key: string, description: string, combat = false) {
+    if (touchLayout.matches) {
+      if (key === '→ / D' || key === tr('方向键', 'Arrows')) key = tr('摇杆', 'Stick')
+      if (key === tr('K 或鼠标右键', 'K or right click')) key = tr('蒸馏', 'Distill')
+    }
     const hint = element('hint')
     hint.classList.toggle('is-combat', combat)
     const hidden = !key && !description

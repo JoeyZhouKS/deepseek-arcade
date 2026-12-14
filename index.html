@@ -82,6 +82,11 @@
             </div>
             <div class="hint" id="hint" aria-live="polite" hidden><span></span><p></p></div>
           </div>
+          <div id="touch-pad">
+            <div id="stick" aria-label="移动" data-en-label="Move"><i></i></div>
+            <button id="touch-j" type="button"><small>J</small><span data-en="Attack">攻击</span></button>
+            <button id="touch-k" type="button"><small>K</small><span data-en="Bubble">泡泡</span><span data-en="Distill">蒸馏</span></button>
+          </div>
           <div class="story overlay" id="story" hidden>
             <div class="story-index"><b id="story-index"></b><span id="story-label"></span></div>
             <div class="story-copy" aria-live="polite"><h2 id="story-title"></h2><p id="story-description"></p></div>
@@ -94,9 +99,10 @@
             </div>
             <div id="story-key-hint">
               <span class="story-continue-hint" data-en="Press a key or click to continue">按键或点击画面继续</span>
-              <span class="story-rescue-hint" data-en="Press any key to enter the next scene">按任意键进入下一个场景</span>
+              <span class="story-rescue-hint" data-en="Click or press a key to continue">按键或点击画面继续</span>
             </div>
           </div>
+          <button id="touch-pause" type="button" aria-label="暂停" data-en-label="Pause">Ⅱ</button>
           <div class="dialog overlay" id="dialog" role="dialog" aria-modal="true" aria-labelledby="dialog-title" hidden>
             <div class="dialog-box">
               <h2 id="dialog-title"></h2><p id="dialog-description" hidden></p>

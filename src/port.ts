@@ -14,7 +14,7 @@ import { checkImageLoad, preloadImages } from './scene-images'
 import { isCityCheckpoint, isFinaleCheckpoint, keys, session, sound } from './session'
 import { buildShowdownScenery } from './showdown'
 import { combatBounds, enemyHitDamage, nextRoom, rooms, waves, type Room } from './stages'
-import { ui } from './ui'
+import { element, ui } from './ui'
 
 const clamp = Phaser.Math.Clamp
 const noticeDuration = 5
@@ -148,6 +148,8 @@ export class PortScene extends Phaser.Scene {
     this.activeSample = undefined
     const stopListening = keys.listenForContinue(() => this.canContinueResult, () => this.fadeToNextScene())
     const canvas = this.game.canvas
+    const continueOnTap = () => { if (this.canContinueResult) this.fadeToNextScene() }
+    element('screen').addEventListener('click', continueOnTap)
     const playOnMouseDown = (event: MouseEvent) => {
       if (this.paused || this.defeated || this.finish) return
       if (event.button === 0) this.attackBuffer = attackBufferDuration
@@ -160,6 +162,7 @@ export class PortScene extends Phaser.Scene {
     this.events.once(Phaser.Scenes.Events.SHUTDOWN, () => {
       this.game.events.off(BLUR, pauseOnFocusLoss).off(HIDDEN, pauseOnFocusLoss)
       stopListening()
+      element('screen').removeEventListener('click', continueOnTap)
       canvas.removeEventListener('mousedown', playOnMouseDown)
     })
     const room = currentRoom()
@@ -633,7 +636,7 @@ export class PortScene extends Phaser.Scene {
     ui.bubble(this.canSpit && !this.finish ? 1 - this.bubbleRemaining / bubbleCooldown : undefined)
     if (this.room === 'showdown') ui.showdownVitals(bosses)
     ui.distillation(this.activeSample?.progress)
-    if (this.finish) ui.hint('', this.canContinueResult ? tr('按任意键继续', 'Press any key to continue') : '')
+    if (this.finish) ui.hint('', this.canContinueResult ? tr('点击画面或按任意键继续', 'Tap or press any key to continue') : '')
     else if (this.defeated || this.activeSample) ui.hint('', '')
     else if (this.dockTutorial === 'move') ui.hint('→ / D', tr('向右移动。', 'Move right.'))
     else if (this.dockTutorial === 'attack') ui.hint('J / K', tr('按住 J 近身连击，按 K 吐泡泡。', 'Hold J for a melee combo. Press K to shoot a bubble.'), true)

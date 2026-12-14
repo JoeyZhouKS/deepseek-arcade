@@ -7,6 +7,7 @@ import { keys, session, sound } from './session'
 import { StoryScene } from './story'
 import { element, ui } from './ui'
 import './style.css'
+import './touch'
 
 class BootScene extends Phaser.Scene {
   constructor() { super('boot') }

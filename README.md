@@ -1,6 +1,6 @@
 # DeepSeek: Big Fish Goes West
 
-**English** · [简体中文](./README.zh-CN.md)
+**[Play in your browser](https://joeyzhouks.github.io/deepseek-arcade/)** · **English** · [简体中文](./README.zh-CN.md)
 
 *Big Fish Goes West* is a single-player, side-scrolling arcade game with pixel art. Play as Big Fish, a blue-haired mermaid who crosses the Pacific and fights her way from the docks of Silicon Valley to the server rooms of AI companies.
 

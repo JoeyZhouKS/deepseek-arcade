@@ -1,13 +1,17 @@
-# DeepSeek 大鱼西征
+# DeepSeek: Big Fish Goes West
 
-《大鱼西征》是一款单人横版像素街机游戏。蓝发鱼娘「大鱼」横渡太平洋，从硅谷码头一路打进各家 AI 公司的机房。你可以甩尾、吐泡泡、躲弹幕，收集显卡、蒸馏对手的模型，再把新版本开源。镜头也会跟着这些模型，去看看世界各地的人用它们做了什么。
+**English** · [简体中文](./README.zh-CN.md)
 
-![大鱼在夕阳下的港口与 GPT-3.5 陪练机对练](./screenshots/port.png)
+*Big Fish Goes West* is a single-player, side-scrolling arcade game with pixel art. Play as Big Fish, a blue-haired mermaid who crosses the Pacific and fights her way from the docks of Silicon Valley to the server rooms of AI companies.
 
-![大鱼在霓虹城市中蒸馏 GPT-4o 前哨的模型](./screenshots/city.png)
+Swing your tail, blow bubbles, and dodge volleys of projectiles. Collect GPUs, distill your rivals’ models, and release each new version as open source. Then follow the story around the world to see what people build with it.
 
-## 版权声明
+![Big Fish spars with a GPT-3.5 training bot at the docks at sunset](./screenshots/port.png)
 
-本游戏为非官方同人创作，剧情纯属虚构。提及 DeepSeek 等品牌或产品，并不表示相关权利人参与、授权或认可本项目。
+![Big Fish distills a model at the GPT-4o Outpost in a neon-lit city](./screenshots/city.png)
 
-第三方商标、标识及素材的权利归各自权利人所有，第三方依赖遵循各自的许可证。除另有说明外，本项目原创内容的相关权利由各自作者保留。仓库公开不代表授予自由转载、改编或商用许可。
+## Copyright
+
+This is an unofficial fan game. The story is fictional. References to DeepSeek and other brands or products do not imply that their rights holders participated in, authorized, or endorsed this project.
+
+Third-party trademarks, logos, and assets belong to their respective owners. Third-party dependencies are governed by their own licenses. Unless otherwise stated, the creators retain all rights to their original contributions. Public access to this repository does not grant permission to redistribute, adapt, or commercially use its contents.

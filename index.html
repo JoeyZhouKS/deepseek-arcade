@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#080f19" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon.png" />
+    <link rel="icon" type="image/svg+xml" sizes="any" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <title data-en="DeepSeek: Big Fish Goes West">DeepSeek 大鱼西征</title>
+  </head>
+  <body>
+    <main class="arcade">
+      <header class="cabinet-header">
+        <div class="brand"><i aria-hidden="true"></i><span data-en="DeepSeek: Big Fish Goes West">DeepSeek 大鱼西征</span></div>
+        <div class="cabinet-actions">
+          <a class="utility language-switch" id="language-switch" href="?lang=en" lang="en" hreflang="en">
+            <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
+              <circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4" ry="10"/><path d="M2 12h20"/>
+            </svg>
+            <span data-en="中文">English</span>
+          </a>
+          <button id="audio-toggle" class="utility" type="button" aria-pressed="true" data-en="Sound on">声音开</button>
+          <button id="fullscreen" class="utility" type="button" data-en="Fullscreen">全屏</button>
+        </div>
+      </header>
+      <div class="screen-frame" id="screen-frame">
+        <section class="screen" id="screen" aria-label="游戏画面" data-en-label="Game screen">
+          <div id="game"></div>
+          <div class="loading overlay" id="loading" role="status" hidden><span data-en="Loading scene…">正在加载场景…</span></div>
+          <div class="title overlay" id="title" hidden>
+            <div class="title-content">
+              <div class="title-kicker">DEEPSEEK</div>
+              <h1 aria-label="大鱼西征" data-en-label="Big Fish Goes West"><span data-en="Big Fish">大鱼</span><span class="title-accent" data-en="Goes West">西征</span></h1>
+              <div class="title-actions">
+                <button class="primary" id="start" type="button"><span id="start-label" data-en="Start Game">开始游戏</span><span class="start-arrow" aria-hidden="true">›</span></button>
+                <button class="secondary" id="new-run" type="button" data-en="New Game" hidden>重新开始</button>
+              </div>
+              <div class="menu-hint"><kbd>Enter</kbd> <span data-en="Confirm">确认</span></div>
+            </div>
+          </div>
+          <div class="hud overlay" id="hud" hidden>
+            <div class="hud-status">
+              <div class="hud-player">
+                <div class="portrait" aria-hidden="true"><img id="portrait" alt="" /></div>
+                <div class="player-vitals">
+                  <div class="vital-label"><span id="version">DeepSeek LLM</span><span id="health-text">100 / 100</span></div>
+                  <div class="bar health" id="health-bar" role="progressbar" aria-label="生命" data-en-label="Health" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100"><i></i></div>
+                </div>
+              </div>
+              <div id="bubble-skill" hidden>
+                <kbd>K</kbd><span data-en="Bubble">吐泡泡</span>
+                <div class="bar" id="bubble-charge" role="progressbar" aria-label="吐泡泡蓄力" data-en-label="Bubble charge" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100"><i></i></div>
+              </div>
+            </div>
+            <strong class="hud-goal" id="objective" data-en="Silicon Valley Landing">硅谷登陆</strong>
+            <div class="hud-boss" id="boss-hud" hidden>
+              <div class="vital-label"><span id="boss-name"></span><span id="boss-state"></span></div>
+              <div class="bar boss" id="boss-bar" role="progressbar" aria-label="GPT-3.5 生命" data-en-label="GPT-3.5 health" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100"><i></i></div>
+            </div>
+            <div class="hud-showdown" id="showdown-hud" role="group" aria-label="三位对手的生命与状态" data-en-label="Rival health and status" hidden>
+              <div data-rival="carbon">
+                <div class="rival-label"><span>Gemini 4 Carbon</span><small></small></div>
+                <div id="rival-carbon" class="bar" role="progressbar" aria-label="Gemini 4 Carbon 生命" data-en-label="Gemini 4 Carbon health" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100"><i></i></div>
+              </div>
+              <div data-rival="sol">
+                <div class="rival-label"><span>GPT-6.2 Sol</span><small></small></div>
+                <div id="rival-sol" class="bar" role="progressbar" aria-label="GPT-6.2 Sol 生命" data-en-label="GPT-6.2 Sol health" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100"><i></i></div>
+              </div>
+              <div data-rival="opus">
+                <div class="rival-label"><span>Claude Opus 5.5</span><small></small></div>
+                <div id="rival-opus" class="bar" role="progressbar" aria-label="Claude Opus 5.5 生命" data-en-label="Claude Opus 5.5 health" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100"><i></i></div>
+              </div>
+            </div>
+            <div class="announcement" id="announcement" aria-live="polite" hidden><strong></strong><span></span></div>
+            <div class="hud-distillation is-above-hero" id="distillation" hidden>
+              <div class="vital-label">
+                <strong id="distillation-label" data-en="Distilling…">蒸馏中…</strong>
+                <span id="distillation-percent" aria-hidden="true">0%</span>
+              </div>
+              <div class="bar distillation" id="distillation-bar" role="progressbar" aria-labelledby="distillation-label" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i></i></div>
+            </div>
+            <div class="hint" id="hint" aria-live="polite" hidden><span></span><p></p></div>
+          </div>
+          <div class="story overlay" id="story" hidden>
+            <div class="story-index"><b id="story-index"></b><span id="story-label"></span></div>
+            <div class="story-copy" aria-live="polite"><h2 id="story-title"></h2><p id="story-description"></p></div>
+            <div class="story-rescue">
+              <span class="story-rescue-label" data-ally="openai">OpenAI</span>
+              <span class="story-rescue-label" data-ally="gemini">Gemini</span>
+              <span class="story-rescue-label" data-ally="glm">GLM</span>
+              <span class="story-rescue-label" data-ally="kimi">Kimi</span>
+              <p class="story-rescue-copy" data-en="The moment Big Fish fell, her four allies rushed in to protect her.">大肥鱼刚一倒下，四位伙伴就赶来护住了她。</p>
+            </div>
+            <div id="story-key-hint">
+              <span class="story-continue-hint" data-en="Press a key or click to continue">按键或点击画面继续</span>
+              <span class="story-rescue-hint" data-en="Press any key to enter the next scene">按任意键进入下一个场景</span>
+            </div>
+          </div>
+          <div class="dialog overlay" id="dialog" role="dialog" aria-modal="true" aria-labelledby="dialog-title" hidden>
+            <div class="dialog-box">
+              <h2 id="dialog-title"></h2><p id="dialog-description" hidden></p>
+              <div id="settings" hidden>
+                <label><span data-en="Music">音乐</span> <input id="music" type="range" min="0" max="100" /></label>
+                <label><span data-en="Sound effects">音效</span> <input id="effects" type="range" min="0" max="100" /></label>
+                <label class="checkbox"><input id="reduce-shake" type="checkbox" /> <span data-en="Reduce screen shake">减弱震屏</span></label>
+                <div class="pause-keys">
+                  <div><kbd>←</kbd><kbd>↑</kbd><kbd>↓</kbd><kbd>→</kbd> <span data-en="or WASD to move">或 WASD 移动</span></div>
+                  <div><kbd>J</kbd> <span data-en="or left click to attack">或鼠标左键攻击</span> <kbd>Esc</kbd> <span data-en="Resume">继续</span></div>
+                  <div><kbd>K</kbd> <span data-en="or right click to shoot a bubble when charged or distill">或鼠标右键在蓄力条满时吐泡泡，清场后可蒸馏</span></div>
+                </div>
+              </div>
+              <button class="primary" id="dialog-primary" type="button"></button>
+              <button class="secondary" id="dialog-secondary" type="button"></button>
+            </div>
+          </div>
+        </section>
+      </div>
+      <footer class="cabinet-footer" aria-label="键盘操作" data-en-label="Keyboard controls">
+        <div id="move-keys">
+          <div><kbd>←</kbd><kbd>↑</kbd><kbd>↓</kbd><kbd>→</kbd> <span data-en="Move">移动</span></div>
+          <div><kbd>J</kbd> <span data-en="Attack">攻击</span></div>
+          <div><kbd>K</kbd> <span data-en="Bubble / Distill">吐泡泡 / 蒸馏</span></div>
+        </div>
+        <div><kbd>Esc</kbd> <span data-en="Pause">暂停</span></div>
+      </footer>
+    </main>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
